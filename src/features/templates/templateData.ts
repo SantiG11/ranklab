@@ -85,4 +85,34 @@ export const templates: Template[] = [
       { id: "donuts", title: "Donuts" },
     ],
   },
+  {
+    id: "f1-drivers",
+    title: "Formula 1 Drivers",
+    description: "Rank your favories Formula 1 drivers.",
+    category: "Sports",
+    tiers: [
+      { id: "tier-s", name: "S", color: "tier-s", items: [] },
+      { id: "tier-a", name: "A", color: "tier-a", items: [] },
+      { id: "tier-b", name: "B", color: "tier-b", items: [] },
+      { id: "tier-c", name: "C", color: "tier-c", items: [] },
+      { id: "tier-d", name: "D", color: "tier-d", items: [] },
+    ],
+    unrankedItems: [
+      {
+        id: "colapinto",
+        title: "Colapinto",
+        imageUrl: "/images/colapinto.avif",
+        backgroundColor: "#1e293b",
+      },
+      {
+        id: "verstappen",
+        title: "Verstappen",
+        imageUrl: "/images/max_verstappen.avif",
+        backgroundColor: "#172554",
+      },
+      { id: "albon", title: "Albon" },
+      { id: "leclerc", title: "Leclerc" },
+      { id: "bottas", title: "Bottas" },
+    ],
+  },
 ];

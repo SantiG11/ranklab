@@ -1,3 +1,4 @@
+import type { RankingItem } from "../features/templates/templateTypes";
 import RankingItemCard from "./RankingItemCard";
 
 type TierRowProps = {
@@ -9,7 +10,7 @@ type TierRowProps = {
   isItemSelected?: boolean;
   selectedItem?: string;
   onItemSelect: (id: string) => void;
-  items: { id: string; title: string }[];
+  items: RankingItem[];
   onSettingsClick: (id: string) => void;
 };
 
@@ -66,6 +67,8 @@ export default function TierRow({
             title={item.title}
             isSelected={isItemSelected || selectedItem === item.id}
             onSelect={onItemSelect}
+            imageUrl={item.imageUrl}
+            backgroundColor={item.backgroundColor}
           />
         ))}
       </div>
@@ -76,9 +79,22 @@ export default function TierRow({
         aria-label={`Edit ${name} tier`}
         className="flex min-h-14 items-center justify-center border-l border-app-border bg-app-surface-elevated text-text-muted transition hover:bg-app-surface hover:text-text-main focus:relative focus:z-10 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-inset sm:min-h-24"
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="1.8">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 15.25A3.25 3.25 0 1 0 12 8.75a3.25 3.25 0 0 0 0 6.5Z" />
-          <path strokeLinecap="round" strokeLinejoin="round" d="M19.1 13.9a7.7 7.7 0 0 0 .05-3.6l1.45-1.12-1.8-3.12-1.7.7a7.8 7.8 0 0 0-3.1-1.8L13.75 3h-3.5L10 4.96a7.8 7.8 0 0 0-3.1 1.8l-1.7-.7-1.8 3.12 1.45 1.12a7.7 7.7 0 0 0 .05 3.6l-1.5 1.16 1.8 3.12 1.76-.72A7.8 7.8 0 0 0 10 19.2l.25 1.8h3.5l.25-1.8a7.8 7.8 0 0 0 3.04-1.74l1.76.72 1.8-3.12-1.5-1.16Z" />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="h-5 w-5 fill-none stroke-current"
+          strokeWidth="1.8"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M12 15.25A3.25 3.25 0 1 0 12 8.75a3.25 3.25 0 0 0 0 6.5Z"
+          />
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M19.1 13.9a7.7 7.7 0 0 0 .05-3.6l1.45-1.12-1.8-3.12-1.7.7a7.8 7.8 0 0 0-3.1-1.8L13.75 3h-3.5L10 4.96a7.8 7.8 0 0 0-3.1 1.8l-1.7-.7-1.8 3.12 1.45 1.12a7.7 7.7 0 0 0 .05 3.6l-1.5 1.16 1.8 3.12 1.76-.72A7.8 7.8 0 0 0 10 19.2l.25 1.8h3.5l.25-1.8a7.8 7.8 0 0 0 3.04-1.74l1.76.72 1.8-3.12-1.5-1.16Z"
+          />
         </svg>
       </button>
     </div>

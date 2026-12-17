@@ -343,6 +343,7 @@ function TemplateRankingEditor({ template }: { template: Template }) {
           </div>
         </section>
 
+        {/* Ranking explanation */}
         <section className="app-section flex w-full flex-col gap-4 p-4 sm:p-5">
           <div>
             <h2 id="ranking-explanation-title" className="app-title text-2xl">
@@ -366,6 +367,7 @@ function TemplateRankingEditor({ template }: { template: Template }) {
           />
         </section>
 
+        {/* Ranking reset */}
         <div className="flex justify-end border-t border-app-border pt-6">
           <button
             type="button"

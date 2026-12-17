@@ -1,6 +1,8 @@
 export type RankingItem = {
   id: string;
   title: string;
+  imageUrl?: string;
+  backgroundColor?: string;
 };
 
 export type Tier = {

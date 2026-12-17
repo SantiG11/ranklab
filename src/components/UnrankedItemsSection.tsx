@@ -31,6 +31,8 @@ export default function UnrankedItemsSection({
             title={item.title}
             isSelected={selectedItemId === item.id}
             onSelect={onItemSelect}
+            imageUrl={item.imageUrl}
+            backgroundColor={item.backgroundColor}
           />
         ))}
       </div>
