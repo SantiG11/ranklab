@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Tier } from "../features/templates/templateTypes";
+import { tierColors } from "../features/templates/tierColors";
 
 type TierSettingsProps = {
   tier: Tier;
@@ -83,11 +84,13 @@ export default function TierSettings({
                   className="app-field"
                   onChange={(event) => setNewColor(event.target.value)}
                 >
-                  <option value="tier-s">Red</option>
-                  <option value="tier-a">Orange</option>
-                  <option value="tier-b">Yellow</option>
-                  <option value="tier-c">Green</option>
-                  <option value="tier-d">Blue</option>
+                  {tierColors.map((tierColor) => {
+                    return (
+                      <option key={tierColor.value} value={tierColor.value}>
+                        {tierColor.label}
+                      </option>
+                    );
+                  })}
                 </select>
               </label>
             </div>

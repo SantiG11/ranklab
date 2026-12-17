@@ -29,11 +29,18 @@
   --color-brand-soft: #2e1065;
 
   /* Tier colors */
-  --color-tier-s: #ef4444;
-  --color-tier-a: #f97316;
-  --color-tier-b: #eab308;
-  --color-tier-c: #22c55e;
-  --color-tier-d: #3b82f6;
+  --color-tier-red: #ef4444;
+  --color-tier-orange: #f97316;
+  --color-tier-yellow: #eab308;
+  --color-tier-green: #22c55e;
+  --color-tier-blue: #3b82f6;
+
+  --color-tier-purple: #6d28d9;
+  --color-tier-pink: #be185d;
+  --color-tier-teal: #0f766e;
+  --color-tier-brown: #92400e;
+  --color-tier-gray: #475569;
+  --color-tier-dark: #27272a;
 }
 
 :root {

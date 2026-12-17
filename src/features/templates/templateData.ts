@@ -8,11 +8,11 @@ export const templates: Template[] = [
       "Rank Spider-Man movies based on story, characters, action, and personal preference.",
     category: "Movies",
     tiers: [
-      { id: "tier-s", name: "S", color: "tier-s", items: [] },
-      { id: "tier-a", name: "A", color: "tier-a", items: [] },
-      { id: "tier-b", name: "B", color: "tier-b", items: [] },
-      { id: "tier-c", name: "C", color: "tier-c", items: [] },
-      { id: "tier-d", name: "D", color: "tier-d", items: [] },
+      { id: "tier-s", name: "S", color: "tier-red", items: [] },
+      { id: "tier-a", name: "A", color: "tier-orange", items: [] },
+      { id: "tier-b", name: "B", color: "tier-yellow", items: [] },
+      { id: "tier-c", name: "C", color: "tier-green", items: [] },
+      { id: "tier-d", name: "D", color: "tier-blue", items: [] },
     ],
     unrankedItems: [
       { id: "spiderman-2002", title: "Spider-Man" },
@@ -40,11 +40,11 @@ export const templates: Template[] = [
       "Rank sports based on how much you enjoy watching or playing them.",
     category: "Sports",
     tiers: [
-      { id: "tier-s", name: "S", color: "tier-s", items: [] },
-      { id: "tier-a", name: "A", color: "tier-a", items: [] },
-      { id: "tier-b", name: "B", color: "tier-b", items: [] },
-      { id: "tier-c", name: "C", color: "tier-c", items: [] },
-      { id: "tier-d", name: "D", color: "tier-d", items: [] },
+      { id: "tier-s", name: "S", color: "tier-red", items: [] },
+      { id: "tier-a", name: "A", color: "tier-orange", items: [] },
+      { id: "tier-b", name: "B", color: "tier-yellow", items: [] },
+      { id: "tier-c", name: "C", color: "tier-green", items: [] },
+      { id: "tier-d", name: "D", color: "tier-blue", items: [] },
     ],
     unrankedItems: [
       { id: "football", title: "Football" },
@@ -66,11 +66,11 @@ export const templates: Template[] = [
       "Rank desserts based on taste, texture, nostalgia, or personal preference.",
     category: "Food",
     tiers: [
-      { id: "tier-s", name: "S", color: "tier-s", items: [] },
-      { id: "tier-a", name: "A", color: "tier-a", items: [] },
-      { id: "tier-b", name: "B", color: "tier-b", items: [] },
-      { id: "tier-c", name: "C", color: "tier-c", items: [] },
-      { id: "tier-d", name: "D", color: "tier-d", items: [] },
+      { id: "tier-s", name: "S", color: "tier-red", items: [] },
+      { id: "tier-a", name: "A", color: "tier-orange", items: [] },
+      { id: "tier-b", name: "B", color: "tier-yellow", items: [] },
+      { id: "tier-c", name: "C", color: "tier-green", items: [] },
+      { id: "tier-d", name: "D", color: "tier-blue", items: [] },
     ],
     unrankedItems: [
       { id: "ice-cream", title: "Ice Cream" },
@@ -88,14 +88,14 @@ export const templates: Template[] = [
   {
     id: "f1-drivers",
     title: "Formula 1 Drivers",
-    description: "Rank your favories Formula 1 drivers.",
+    description: "Rank your favourite Formula 1 drivers.",
     category: "Sports",
     tiers: [
-      { id: "tier-s", name: "S", color: "tier-s", items: [] },
-      { id: "tier-a", name: "A", color: "tier-a", items: [] },
-      { id: "tier-b", name: "B", color: "tier-b", items: [] },
-      { id: "tier-c", name: "C", color: "tier-c", items: [] },
-      { id: "tier-d", name: "D", color: "tier-d", items: [] },
+      { id: "tier-s", name: "S", color: "tier-red", items: [] },
+      { id: "tier-a", name: "A", color: "tier-orange", items: [] },
+      { id: "tier-b", name: "B", color: "tier-yellow", items: [] },
+      { id: "tier-c", name: "C", color: "tier-green", items: [] },
+      { id: "tier-d", name: "D", color: "tier-blue", items: [] },
     ],
     unrankedItems: [
       {

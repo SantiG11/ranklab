@@ -1,4 +1,5 @@
 import type { RankingItem } from "../features/templates/templateTypes";
+import { tierColors } from "../features/templates/tierColors";
 import RankingItemCard from "./RankingItemCard";
 
 type TierRowProps = {
@@ -14,14 +15,6 @@ type TierRowProps = {
   onSettingsClick: (id: string) => void;
 };
 
-const tierColorClasses: Record<string, string> = {
-  "tier-s": "bg-tier-s",
-  "tier-a": "bg-tier-a",
-  "tier-b": "bg-tier-b",
-  "tier-c": "bg-tier-c",
-  "tier-d": "bg-tier-d",
-};
-
 export default function TierRow({
   id,
   name,
@@ -34,7 +27,11 @@ export default function TierRow({
   onItemSelect,
   onSettingsClick,
 }: TierRowProps) {
-  const tierColorClass = tierColorClasses[color] ?? "bg-app-surface-elevated";
+  const currentTierColor = tierColors.find(
+    (tierColor) => tierColor.value === color,
+  );
+  const tierColorClass =
+    currentTierColor?.clasName ?? "bg-app-surface-elevated";
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_3.25rem] border-b border-app-border last:border-b-0 sm:grid-cols-[6.5rem_minmax(0,1fr)_3.25rem]">
