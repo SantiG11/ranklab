@@ -1,36 +1,43 @@
 import { useState } from "react";
-import type { Tier } from "../features/templates/templateTypes";
+
 import { tierColors } from "../features/templates/tierColors";
 
 type TierSettingsProps = {
-  tier: Tier;
-  setName: (id: string, value: string) => void;
-  setColor: (id: string, value: string) => void;
-  onDelete: (id: string) => void;
+  mode: "create" | "edit";
+  initialName: string;
+  initialColor: string;
+  onConfirm: (name: string, color: string) => void;
+  onDelete?: () => void;
   canDelete: boolean;
   closeSettings: () => void;
 };
 
 export default function TierSettings({
-  tier,
-  setName,
-  setColor,
+  mode,
+  initialName,
+  initialColor,
+  onConfirm,
   onDelete,
   canDelete,
   closeSettings,
 }: TierSettingsProps) {
-  const [newName, setNewName] = useState(tier.name);
-  const [newColor, setNewColor] = useState(tier.color);
+  const [newName, setNewName] = useState(initialName);
+  const [newColor, setNewColor] = useState(initialColor);
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
 
   function handleConfirm() {
-    setName(tier.id, newName);
-    setColor(tier.id, newColor);
+    const trimmedName = newName.trim();
+
+    if (!trimmedName) return;
+
+    onConfirm(newName, newColor);
     closeSettings();
   }
 
   function handleDelete() {
-    onDelete(tier.id);
+    if (!onDelete || !canDelete) return;
+
+    onDelete();
     closeSettings();
   }
 
@@ -52,7 +59,7 @@ export default function TierSettings({
               <p className="app-label">Tier settings</p>
 
               <h2 id="tier-settings-title" className="app-title mt-2 text-2xl">
-                Edit "{tier.name}"
+                {mode === "create" ? "Create tier" : `Edit "${initialName}"`}
               </h2>
 
               <p className="app-subtitle mt-2 text-sm">
@@ -109,27 +116,30 @@ export default function TierSettings({
                   type="button"
                   className="app-button-primary"
                   onClick={handleConfirm}
+                  disabled={!newName.trim()}
                 >
                   Confirm
                 </button>
               </div>
 
-              <div className="border-t border-app-border pt-4">
-                <button
-                  type="button"
-                  disabled={!canDelete}
-                  onClick={() => setIsDeleteConfirmOpen(true)}
-                  className="app-button-danger w-full"
-                >
-                  Delete tier
-                </button>
+              {mode === "edit" && (
+                <div className="border-t border-app-border pt-4">
+                  <button
+                    type="button"
+                    disabled={!canDelete}
+                    onClick={() => setIsDeleteConfirmOpen(true)}
+                    className="app-button-danger w-full"
+                  >
+                    Delete tier
+                  </button>
 
-                {!canDelete && (
-                  <p className="app-subtitle mt-2 text-center text-xs">
-                    A ranking must have at least two tiers.
-                  </p>
-                )}
-              </div>
+                  {!canDelete && (
+                    <p className="app-subtitle mt-2 text-center text-xs">
+                      A ranking must have at least two tiers.
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
           </>
         ) : (
@@ -138,7 +148,7 @@ export default function TierSettings({
               <p className="text-sm font-medium text-red-400">Delete tier</p>
 
               <h2 id="tier-settings-title" className="app-title mt-2 text-2xl">
-                Delete "{tier.name}"?
+                Delete "{initialName}"?
               </h2>
 
               <p className="app-subtitle mt-3">

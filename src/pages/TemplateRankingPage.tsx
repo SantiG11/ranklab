@@ -26,6 +26,11 @@ function loadPersistedRanking(storageKey: string): PersistedRanking | null {
 
 type Template = (typeof templates)[number];
 
+type TierSettingsState =
+  | { mode: "create" }
+  | { mode: "edit"; tierId: string }
+  | null;
+
 export function TemplateRankingPage() {
   const { id } = useParams();
   const template = templates.find((template) => template.id === id);
@@ -55,10 +60,11 @@ function TemplateRankingEditor({ template }: { template: Template }) {
   const [selectedTierId, setSelectedTierId] = useState<string | null>(null);
 
   // Editing states
-  const [editingTierId, setEditingTierId] = useState<string | null>(null);
-  const currentEditingTier = editingTierId
-    ? tiers.find((tier) => tier.id === editingTierId)
-    : undefined;
+  const [tierSettings, setTierSettings] = useState<TierSettingsState>(null);
+  const currentEditingTier =
+    tierSettings?.mode === "edit"
+      ? tiers.find((tier) => tier.id === tierSettings.tierId)
+      : undefined;
 
   // Reset confirm button state
   const [isResetConfirmOpen, setIsResetConfirmOpen] = useState(false);
@@ -164,11 +170,12 @@ function TemplateRankingEditor({ template }: { template: Template }) {
   }
 
   // Add tier function
-  function addTier() {
+
+  function addTier(name: string, color: string) {
     const newTier = {
       id: `tier-${crypto.randomUUID()}`,
-      name: "New Tier",
-      color: "tier-d",
+      name: name,
+      color: color,
       items: [],
     };
     setTiers((prevTiers) => [...prevTiers, newTier]);
@@ -202,9 +209,7 @@ function TemplateRankingEditor({ template }: { template: Template }) {
       setSelectedTierId(null);
     }
 
-    if (editingTierId === tierId) {
-      setEditingTierId(null);
-    }
+    closeTierSettings();
   }
 
   // Reseting functions
@@ -213,7 +218,7 @@ function TemplateRankingEditor({ template }: { template: Template }) {
     setUnrankedItems(template.unrankedItems);
     setSelectedItemId(null);
     setSelectedTierId(null);
-    setEditingTierId(null);
+    closeTierSettings();
     setRankingExplanation("");
   }
 
@@ -233,27 +238,21 @@ function TemplateRankingEditor({ template }: { template: Template }) {
   // Tier editing functions
 
   function handleTierSettingsClick(tierId: string) {
-    setEditingTierId((currentTierId) =>
-      currentTierId === tierId ? null : tierId,
-    );
+    setTierSettings({ mode: "edit", tierId });
   }
 
   function closeTierSettings() {
-    setEditingTierId(null);
+    setTierSettings(null);
   }
 
-  function updateTierName(tierId: string, newName: string) {
+  function updateTierSettings(
+    tierId: string,
+    newName: string,
+    newColor: string,
+  ) {
     setTiers((prevTiers) =>
       prevTiers.map((tier) =>
-        tier.id === tierId ? { ...tier, name: newName } : tier,
-      ),
-    );
-  }
-
-  function updateTierColor(tierId: string, newColor: string) {
-    setTiers((prevTiers) =>
-      prevTiers.map((tier) =>
-        tier.id === tierId ? { ...tier, color: newColor } : tier,
+        tier.id === tierId ? { ...tier, color: newColor, name: newName } : tier,
       ),
     );
   }
@@ -305,7 +304,7 @@ function TemplateRankingEditor({ template }: { template: Template }) {
             {/* Add Row */}
             <button
               type="button"
-              onClick={addTier}
+              onClick={() => setTierSettings({ mode: "create" })}
               className="flex min-h-12 w-full items-center justify-center gap-2 border-t border-app-border bg-app-surface-elevated px-4 text-sm font-semibold text-text-muted transition hover:bg-app-surface hover:text-text-main focus:relative focus:z-10 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-inset"
             >
               <span aria-hidden="true" className="text-lg">
@@ -317,12 +316,26 @@ function TemplateRankingEditor({ template }: { template: Template }) {
           {/* Edit row */}
           {currentEditingTier && (
             <TierSettings
-              tier={currentEditingTier}
+              mode={"edit"}
+              initialName={currentEditingTier?.name}
+              initialColor={currentEditingTier?.color}
               closeSettings={closeTierSettings}
-              setName={updateTierName}
-              setColor={updateTierColor}
+              onConfirm={(name, color) =>
+                updateTierSettings(currentEditingTier.id, name, color)
+              }
               onDelete={() => deleteTier(currentEditingTier.id)}
               canDelete={tiers.length > 2}
+            />
+          )}
+
+          {tierSettings?.mode === "create" && (
+            <TierSettings
+              mode={tierSettings.mode}
+              initialName={"New Tier"}
+              initialColor={"tier-dark"}
+              closeSettings={closeTierSettings}
+              onConfirm={(name, color) => addTier(name, color)}
+              canDelete={false}
             />
           )}
 
