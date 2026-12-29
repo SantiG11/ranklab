@@ -7,9 +7,13 @@ import UnrankedItemsSection from "../components/UnrankedItemsSection";
 import TierSettings from "../components/TierSettings";
 import ResetConfirmation from "../components/ResetConfirmation";
 import type { PersistedRanking } from "../features/templates/templateTypes";
+import { recoverPersistedRanking } from "../features/templates/rankingValidation";
 
 // Persistence
-function loadPersistedRanking(storageKey: string): PersistedRanking | null {
+function loadPersistedRanking(
+  storageKey: string,
+  template: Template,
+): PersistedRanking | null {
   const savedRanking = localStorage.getItem(storageKey);
 
   if (!savedRanking) {
@@ -17,7 +21,8 @@ function loadPersistedRanking(storageKey: string): PersistedRanking | null {
   }
 
   try {
-    return JSON.parse(savedRanking) as PersistedRanking;
+    const ranking: unknown = JSON.parse(savedRanking);
+    return recoverPersistedRanking(ranking, template);
   } catch (error) {
     console.warn("Could not load persisted ranking", error);
     return null;
@@ -45,12 +50,12 @@ function TemplateRankingEditor({ template }: { template: Template }) {
 
   // Tiers states
   const [tiers, setTiers] = useState(() => {
-    const persistedRanking = loadPersistedRanking(storageKey);
+    const persistedRanking = loadPersistedRanking(storageKey, template);
 
     return persistedRanking?.tiers ?? template.tiers;
   });
   const [unrankedItems, setUnrankedItems] = useState(() => {
-    const persistedRanking = loadPersistedRanking(storageKey);
+    const persistedRanking = loadPersistedRanking(storageKey, template);
 
     return persistedRanking?.unrankedItems ?? template.unrankedItems;
   });
@@ -71,7 +76,7 @@ function TemplateRankingEditor({ template }: { template: Template }) {
 
   // Explanation state
   const [rankingExplanation, setRankingExplanation] = useState(() => {
-    const persistedRanking = loadPersistedRanking(storageKey);
+    const persistedRanking = loadPersistedRanking(storageKey, template);
 
     return persistedRanking?.rankingExplanation ?? "";
   });
